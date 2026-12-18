@@ -138,6 +138,10 @@ v-card(
           icon="mdi-close"
           )
       v-card-text
+        //- [COIN] ここからコイン表示（コメントアウトで無効化）
+        CoinPanel
+        v-btn(text @click="$router.push('/coin')") コインページへ
+        //- [COIN] ここまで
         .account-details(
           style="display: flex; flex-direction: column; align-items: center; gap: 1em; margin-bottom: 1em;"
         )
@@ -236,11 +240,13 @@ v-card(
   import { Toast } from '@capacitor/toast'
   // @ts-ignore
   import mixins from '@/mixins/mixins'
+  // [COIN] コイン表示（無効化時はテンプレート側の[COIN]ブロックをコメントアウト）
+  import CoinPanel from '@/components/CoinPanel.vue'
   import { useMyProfileStore } from '@/stores/myProfile'
   import { useSettingsStore } from '@/stores/settings'
 
   export default {
-    components: {},
+    components: { CoinPanel,},
     mixins: [mixins],
     data () {
       return {
